@@ -66,13 +66,8 @@
     display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;flex:none;
   }
   .logo-name{font-weight:600;font-size:15px}
-  .nav-links{display:flex;align-items:center;gap:28px}
-  .nav-links a{font-weight:500;font-size:14px;color:var(--body)}
-  .nav-links a:hover{color:var(--ink)}
   .nav-cta{font-weight:600!important;background:var(--blue);color:#fff!important;border-radius:8px;padding:10px 20px;transition:background .25s ease}
   .nav-cta:hover{background:var(--blue-dark)}
-  .nav-toggle{display:none;background:none;border:0;padding:6px;cursor:pointer}
-  .nav-toggle span{display:block;width:22px;height:2px;background:var(--ink);margin:4px 0;transition:.25s}
 
   /* hero */
   .hero{padding-top:88px}
@@ -278,11 +273,6 @@
   }
   @media (max-width:640px){
     .wrap,.hero,.stats,.skills-head,.colsec-grid,.research,.projects,.quotewrap,.footer-grid{padding-left:20px;padding-right:20px}
-    .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 16px}
-    .nav-links.open{display:flex}
-    .nav-links a{padding:12px 0}
-    .nav-cta{text-align:center;margin-top:8px}
-    .nav-toggle{display:block}
     .stats-card{grid-template-columns:1fr}
     .stat{border-right:0;border-bottom:1px solid var(--line)}
     .stat:last-child{border-bottom:0}
@@ -301,22 +291,14 @@
 </head>
 <body>
 
-<!-- nav -->
+<!-- top bar: brand only; navigation lives in the floating dock -->
 <header class="nav">
   <div class="nav-inner wrap">
     <a href="#top" class="logo">
       <span class="logo-mark">SA</span>
       <span class="logo-name">Satish Kumar Allani</span>
     </a>
-    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
-    <nav class="nav-links" id="navLinks" aria-label="Primary">
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#experience">Experience</a>
-      <a href="#research">Research</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact" class="nav-cta">Contact</a>
-    </nav>
+    <a href="mailto:satishkumarallani@gmail.com" class="nav-cta">Contact</a>
   </div>
 </header>
 
@@ -726,19 +708,6 @@
 <script>
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* mobile nav toggle */
-  var toggle = document.querySelector('.nav-toggle');
-  var links = document.getElementById('navLinks');
-  if (toggle && links) {
-    toggle.addEventListener('click', function () {
-      var open = links.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    links.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') { links.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }
-    });
-  }
 
   /* scroll reveal */
   var anims = document.querySelectorAll('[data-anim]');
